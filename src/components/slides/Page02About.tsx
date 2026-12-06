@@ -268,13 +268,10 @@ const AboutSlideContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
                   Basic Python Programming <span className="italic">(Pacmann.ai)</span>
                 </li>
                 <li className="text-justify">
-                  Python for Software Engineering <span className="italic">(Pacmann.ai)</span>
+                  Python Essentials 1 <span className="italic">(Cisco Academy)</span>
                 </li>
                 <li className="text-justify">
-                  SQL Database Design <span className="italic">(Oracle Academy)</span>
-                </li>
-                <li className="text-justify">
-                  SQL Database Programming <span className="italic">(Oracle Academy)</span>
+                  Data Analytics Essentials <span className="italic">(Cisco Academy)</span>
                 </li>
               </ul>
             </div>

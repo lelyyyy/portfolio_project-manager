@@ -10,7 +10,6 @@ import { Page04CommunityExperience } from './components/slides/Page04CommunityEx
 import { Page05Clients } from './components/slides/Page05Clients';
 import { Page06ProjectMilku } from './components/slides/Page06ProjectMilku';
 import { Page07ProjectMarketingTools } from './components/slides/Page07ProjectMarketingTools';
-import { Page08ProjectSedaap } from './components/slides/Page08ProjectSedaap';
 import { Page09ProjectAquviva } from './components/slides/Page09ProjectAquviva';
 import { Page10ProjectIDMP } from './components/slides/Page10ProjectIDMP';
 import { Page11ProjectAIS } from './components/slides/Page11ProjectAIS';
@@ -26,7 +25,6 @@ export default function App() {
       <Page05Clients />
       <Page06ProjectMilku />
       <Page07ProjectMarketingTools />
-      <Page08ProjectSedaap />
       <Page09ProjectAquviva />
       <Page10ProjectIDMP />
       <Page11ProjectAIS />

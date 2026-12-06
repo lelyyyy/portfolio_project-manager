@@ -5,7 +5,7 @@ export const Page10ProjectIDMP: React.FC = () => {
     return (
         <SlideWrapper
             pageNumber={10}
-            backgroundColor="#0F3C65"
+            backgroundColor="#FFF2BD"
             ariaLabel="Page 10: Project IDMP"
         >
             <img

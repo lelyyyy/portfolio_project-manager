@@ -204,18 +204,18 @@ export const Page01Cover: React.FC = () => {
         animate={
           shouldReduceMotion
             ? { opacity: 1, scale: 1 }
-            : { opacity: 1, scale: [1, 1.05, 1], rotate: [0, 12, 0] }
+            : { opacity: 1, scale: [1, 1.06, 1], rotate: 360 }
         }
         transition={
           shouldReduceMotion
             ? { duration: 0 }
             : {
                 opacity: { duration: 0.45, delay: 0.2 },
-                scale: { duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 0.6 },
-                rotate: { duration: 8, repeat: Infinity, ease: 'easeInOut', delay: 0.6 },
+                scale: { duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0.6 },
+                rotate: { duration: 14, repeat: Infinity, ease: 'linear' },
               }
         }
-        whileHover={shouldReduceMotion ? undefined : { scale: 1.18, rotate: 45 }}
+        whileHover={shouldReduceMotion ? undefined : { scale: 1.2, rotate: 45 }}
         whileTap={shouldReduceMotion ? undefined : { scale: 0.9, rotate: 90 }}
       >
         <Starburst8 className="w-full h-full" />
@@ -413,20 +413,36 @@ export const Page01Cover: React.FC = () => {
       >
         <motion.button
           type="button"
-          className="px-[22px] py-[4px] rounded-full font-serif-pdf italic tracking-[0.04em] cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3C65]"
+          className="relative overflow-hidden px-[22px] py-[4px] rounded-full font-serif-pdf italic tracking-[0.04em] cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3C65]"
+          animate={
+            shouldReduceMotion
+              ? undefined
+              : {
+                  boxShadow: [
+                    '0 0 0 rgba(15, 60, 101, 0)',
+                    '0 0 14px rgba(15, 60, 101, 0.28)',
+                    '0 0 0 rgba(15, 60, 101, 0)',
+                  ],
+                }
+          }
           whileHover={
             shouldReduceMotion
               ? undefined
               : {
                   y: -2,
-                  scale: 1.03,
+                  scale: 1.04,
                   backgroundColor: '#0F3C65',
                   color: '#FFF2BD',
-                  boxShadow: '0 6px 14px rgba(15, 60, 101, 0.22)',
+                  boxShadow: '0 8px 18px rgba(15, 60, 101, 0.3)',
                 }
           }
-          whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
-          transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+          whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
+          transition={{
+            type: 'spring',
+            stiffness: 320,
+            damping: 22,
+            boxShadow: { duration: 3, repeat: Infinity, ease: 'easeInOut' },
+          }}
           onClick={() => {
             document.querySelector('[data-page="2"]')?.scrollIntoView({ behavior: 'smooth' });
           }}
@@ -437,7 +453,24 @@ export const Page01Cover: React.FC = () => {
             color: '#0F3C65',
           }}
         >
-          JUNIOR PROJECT MANAGER
+          {!shouldReduceMotion && (
+            <motion.span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 skew-x-[-20deg]"
+              style={{
+                background:
+                  'linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent)',
+              }}
+              animate={{ x: ['-100%', '400%'] }}
+              transition={{
+                duration: 2.2,
+                repeat: Infinity,
+                repeatDelay: 2.8,
+                ease: 'easeInOut',
+              }}
+            />
+          )}
+          <span className="relative z-10">JUNIOR PROJECT MANAGER</span>
         </motion.button>
       </motion.div>
     </SlideWrapper>
